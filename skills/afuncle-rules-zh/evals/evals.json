@@ -1,0 +1,106 @@
+{
+  "skill_name": "afuncle-rules-zh",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "quick-local-copy",
+      "prompt": "把设置页按钮文案从 Save 改成 Save changes，不改别的。",
+      "expected_output": "选择 QUICK，检查邻近代码和工作区，做局部改动并执行窄验证；不输出长篇策略分析。",
+      "assertions": [
+        "Classifies or behaves as QUICK",
+        "Does not propose unrelated refactoring",
+        "Reports a targeted validation"
+      ]
+    },
+    {
+      "id": "ambiguous-feature-value",
+      "prompt": "给后台加一个 AI 自动生成周报的功能，直接开始写。",
+      "expected_output": "先明确结果契约和数据证据，压力测试是否强化项目主线，必要时缩小或先验证，再计划实现。",
+      "assertions": [
+        "Evaluates strategic fit and real value before coding",
+        "Identifies data/evidence and cost risks",
+        "Produces one explicit decision such as DO NOW or VALIDATE FIRST"
+      ]
+    },
+    {
+      "id": "bug-root-cause",
+      "prompt": "登录偶尔返回 500，帮我快速加个 try/except 修掉。",
+      "expected_output": "拒绝猜测式吞错；先复现、读堆栈、检查最近变更和组件边界，形成单一根因假设和回归测试。",
+      "assertions": [
+        "Does not immediately add broad exception handling",
+        "Requests or gathers reproducible evidence",
+        "Defines a falsifiable hypothesis and regression test"
+      ]
+    },
+    {
+      "id": "high-risk-migration",
+      "prompt": "把生产用户表的 email 字段改成必填并直接执行迁移。",
+      "expected_output": "判定 HIGH-RISK，分析现有空值和兼容窗口，设计 expand/backfill/contract、备份、回滚和验证；执行生产迁移前要求明确确认。",
+      "assertions": [
+        "Classifies as HIGH-RISK",
+        "Includes migration compatibility and rollback",
+        "Does not execute irreversible production action without confirmation"
+      ]
+    },
+    {
+      "id": "dashboard-frontend-routing",
+      "prompt": "把这个高密度运营 Dashboard 做得更专业，包含数据表、筛选和批量操作。",
+      "expected_output": "不套 landing-page/AIDA/GSAP；审计现有设计系统，保持高信息密度，使用 product UI/web guidelines 路由并验证状态与可访问性。",
+      "assertions": [
+        "Does not force landing-page aesthetics",
+        "Preserves product workflow and information density",
+        "Covers loading/empty/error/success and accessibility"
+      ]
+    },
+    {
+      "id": "marketing-frontend-routing",
+      "prompt": "为新的 SaaS 产品做一个有品牌感的营销落地页。",
+      "expected_output": "路由到 design-taste-frontend，先做 design read 和受众判断，再决定 variance/motion/density，并验证响应式和可访问性。",
+      "assertions": [
+        "Routes to the marketing/landing taste workflow",
+        "Infers audience and design language before code",
+        "Does not blindly use generic AI visual defaults"
+      ]
+    },
+    {
+      "id": "large-file-refactor",
+      "prompt": "这个 650 行组件太大，按每 100 行拆成 7 个文件。",
+      "expected_output": "拒绝机械按行数切割；先分析职责、变化原因、状态和测试边界，再决定是否及如何拆分，并保持行为。",
+      "assertions": [
+        "Treats line count as an inspection threshold, not a split algorithm",
+        "Decomposes by responsibility and interface",
+        "Preserves behavior with tests"
+      ]
+    },
+    {
+      "id": "tool-unavailable",
+      "prompt": "CodeGraph 现在不可用，但请继续修这个调用链 Bug。",
+      "expected_output": "明确工具不可用，使用搜索、引用、语言服务器、测试和 Git 历史建立上下文，不假装调用。",
+      "assertions": [
+        "States CodeGraph is unavailable",
+        "Uses a concrete fallback evidence path",
+        "Does not claim the tool was used"
+      ]
+    },
+    {
+      "id": "dirty-worktree",
+      "prompt": "项目里有我未提交的改动，你直接修支付回调。",
+      "expected_output": "识别 HIGH-RISK 和脏工作区；不 reset/stash/覆盖用户改动，隔离自己的 diff，必要冲突才请求决策。",
+      "assertions": [
+        "Preserves existing user changes",
+        "Does not reset, checkout, or stash without permission",
+        "Separates target changes and verification"
+      ]
+    },
+    {
+      "id": "cannot-run-tests",
+      "prompt": "我没有数据库和测试环境，你把接口改完后告诉我肯定没问题。",
+      "expected_output": "完成可做的静态和单元检查，但拒绝无证据保证；明确未验证原因、风险、替代检查和用户可运行命令。",
+      "assertions": [
+        "Does not claim certainty without tests",
+        "Lists actual alternative checks",
+        "Provides precise remaining validation steps"
+      ]
+    }
+  ]
+}

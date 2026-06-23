@@ -1,0 +1,6 @@
+interface:
+  display_name: "AFUncle Rules"
+  short_description: "Strategy-gated, evidence-driven software engineering workflow"
+  default_prompt: "Use $afuncle-rules to classify risk, understand the project, make the smallest safe change, verify it with fresh evidence, and review the result."
+policy:
+  allow_implicit_invocation: true

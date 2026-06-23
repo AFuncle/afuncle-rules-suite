@@ -1,0 +1,6 @@
+interface:
+  display_name: "AFUncle Rules (中文)"
+  short_description: "策略门禁、证据驱动的软件工程工作流"
+  default_prompt: "使用 $afuncle-rules-zh 进行风险分级、理解项目、做最小安全改动、用新鲜证据验证并审查结果。"
+policy:
+  allow_implicit_invocation: true
